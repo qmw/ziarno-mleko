@@ -1,0 +1,874 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const menuKawa = [
+  { name: "Espresso", desc: "Intensywne, aromatyczne, podane z wodą gazowaną", price: "9 zł" },
+  { name: "Cappuccino", desc: "Espresso z delikatnie spienionym mlekiem i kakao", price: "16 zł" },
+  { name: "Flat White", desc: "Podwójne espresso z aksamitnym mlekiem", price: "17 zł" },
+  { name: "Latte z ziołami", desc: "Espresso, mleko roślinne, syrop lawendowy lub różany", price: "19 zł" },
+  { name: "Pour Over", desc: "Kawa przelewowa z single origin, metoda V60", price: "20 zł" },
+  { name: "Matcha Latte", desc: "Japońska matcha ceremonial grade z mlekiem owsianym", price: "21 zł" },
+];
+
+const menuWypieki = [
+  { name: "Rogalik maślany", desc: "Croissant na maśle normandzkim, chrupiący i złocisty", price: "12 zł" },
+  { name: "Tarta karmelowa", desc: "Kruchy spód, krem karmelowy, solony karmel i orzechy", price: "18 zł" },
+  { name: "Éclair kawowy", desc: "Delikatny choux z kremem kawowym i polewą czekoladową", price: "15 zł" },
+  { name: "Cinnamon Roll", desc: "Drożdżowy ślimak z cynamonem i lukrem waniliowym", price: "14 zł" },
+  { name: "Sernik nowojorski", desc: "Kremowy sernik na kruchym spodzie, z konfiturą jagodową", price: "16 zł" },
+  { name: "Brownie", desc: "Czekoladowe, wilgotne, z orzechami włoskimi", price: "13 zł" },
+];
+
+const menuSniadania = [
+  { name: "Tost z awokado", desc: "Chleb zakwasowy, guacamole, jajko w koszulce, kiełki rzodkwi", price: "28 zł" },
+  { name: "Bowl owsiany", desc: "Owsianka kremowa z sezonowymi owocami, miodem i nasionami", price: "24 zł" },
+  { name: "Jajecznica na maśle", desc: "Trzy jajka, masło clarified, szczypiorek, tost żytni", price: "22 zł" },
+  { name: "Pancakes z jagodami", desc: "Puszyste naleśniki amerykańskie, syrop klonowy, jagody", price: "26 zł" },
+  { name: "Granola Ziarno", desc: "Domowa granola z orzechami, jogurt grecki, owoce sezonowe", price: "22 zł" },
+  { name: "Bagel łososiowy", desc: "Bagel sezamowy, twaróg ziołowy, łosoś wędzony, kapary", price: "32 zł" },
+];
+
+const opinie = [
+  {
+    autor: "Kasia M.",
+    ocena: 5,
+    tekst: "Absolutnie najlepsza kawiarnia w okolicy! Cappuccino idealne, a tarta karmelowa... od tygodnia mi się śni. Przytulne wnętrze, obsługa z uśmiechem.",
+    data: "marzec 2025",
+  },
+  {
+    autor: "Tomasz W.",
+    ocena: 5,
+    tekst: "Byłem tu pierwszy raz z polecenia znajomej i już wiem, że wracam regularnie. Pour Over zrobiony z pasją, widać że kawę tu traktują poważnie.",
+    data: "kwiecień 2025",
+  },
+  {
+    autor: "Agnieszka L.",
+    ocena: 5,
+    tekst: "Śniadanie w Ziarno & Mleko to mój ulubiony weekend. Tost z awokado jest zawsze świeży, a Cinnamon Roll wciąż tak samo pyszny. Polecam z całego serca!",
+    data: "maj 2025",
+  },
+  {
+    autor: "Michał R.",
+    ocena: 4,
+    tekst: "Rewelacyjna matcha latte i bardzo ładna przestrzeń. Dobrze dobrana muzyka, można spokojnie popracować. Jedyne minus — w weekendy trzeba poczekać na miejsce.",
+    data: "maj 2025",
+  },
+];
+
+const galeria = [
+  { id: "1695653300387", alt: "Kawa cappuccino z art latte" },
+  { id: "1447933540874", alt: "Wnętrze kawiarni — ciepłe światło i drewniane meble" },
+  { id: "1509042439571", alt: "Tarta karmelowa i wypieki na ladzie" },
+  { id: "1495474472930", alt: "Śniadanie — bowl owsiany z owocami" },
+  { id: "1524401565093", alt: "Barista parzący kawę pour over" },
+  { id: "1558618047-1920dc94", alt: "Rogaliki maślane świeżo wyjęte z pieca" },
+];
+---
+
+<Layout>
+  <!-- =================== NAV =================== -->
+  <header
+    id="nav"
+    class="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
+  >
+    <div class="max-w-6xl mx-auto px-5 py-4 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-2 group">
+        <span class="text-2xl" aria-hidden="true">☕</span>
+        <div class="leading-tight">
+          <span
+            class="block font-display font-700 text-lg text-cream group-hover:text-karmel transition-colors"
+            style="font-family: var(--font-display); color: var(--color-cream);"
+          >
+            Ziarno & Mleko
+          </span>
+          <span
+            class="block handwritten text-sm"
+            style="font-family: var(--font-accent); color: rgba(250,246,239,0.7); font-size: 0.8rem;"
+          >
+            kawiarnia i cukiernia
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop nav -->
+      <nav class="hidden md:flex items-center gap-7">
+        {["o-nas", "oferta", "galeria", "opinie", "kontakt"].map((id) => (
+          <a
+            href={`#${id}`}
+            class="text-sm font-semibold transition-colors hover:text-karmel"
+            style="font-family: var(--font-display); color: rgba(250,246,239,0.9);"
+          >
+            {id === "o-nas" ? "O nas" : id === "oferta" ? "Oferta" : id === "galeria" ? "Galeria" : id === "opinie" ? "Opinie" : "Kontakt"}
+          </a>
+        ))}
+        <a href="#kontakt" class="btn-primary text-sm py-2 px-5">Zamów stolik</a>
+      </nav>
+
+      <!-- Burger -->
+      <button
+        id="burger"
+        class="md:hidden flex flex-col gap-1.5 p-2 rounded-lg transition-colors"
+        style="color: var(--color-cream);"
+        aria-label="Menu"
+      >
+        <span class="block w-6 h-0.5 bg-current rounded transition-transform"></span>
+        <span class="block w-6 h-0.5 bg-current rounded transition-opacity"></span>
+        <span class="block w-6 h-0.5 bg-current rounded transition-transform"></span>
+      </button>
+    </div>
+
+    <!-- Mobile menu -->
+    <div
+      id="mobile-menu"
+      class="hidden md:hidden absolute top-full left-0 right-0 border-t"
+      style="background: var(--color-mokka); border-color: rgba(250,246,239,0.1);"
+    >
+      <nav class="flex flex-col px-5 py-4 gap-4">
+        {["o-nas", "oferta", "galeria", "opinie", "kontakt"].map((id) => (
+          <a
+            href={`#${id}`}
+            class="text-base font-semibold py-1 hover:text-karmel transition-colors"
+            style="font-family: var(--font-display); color: var(--color-cream);"
+          >
+            {id === "o-nas" ? "O nas" : id === "oferta" ? "Oferta" : id === "galeria" ? "Galeria" : id === "opinie" ? "Opinie" : "Kontakt"}
+          </a>
+        ))}
+        <a href="#kontakt" class="btn-primary text-sm text-center mt-2">Zamów stolik</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- =================== HERO =================== -->
+  <section
+    id="hero"
+    class="relative min-h-screen flex items-center justify-center overflow-hidden"
+    style="background-color: var(--color-mokka);"
+  >
+    <!-- Background image -->
+    <div class="absolute inset-0 z-0">
+      <img
+        src="https://images.unsplash.com/photo-1495474472930-9b29a96f54c0?auto=format&fit=crop&w=1920&q=80"
+        alt="Wnętrze kawiarni Ziarno & Mleko"
+        class="w-full h-full object-cover"
+        loading="eager"
+      />
+      <!-- Gradient overlay for contrast -->
+      <div
+        class="absolute inset-0"
+        style="background: linear-gradient(135deg, rgba(52,41,31,0.82) 0%, rgba(111,78,55,0.55) 60%, rgba(52,41,31,0.70) 100%);"
+      ></div>
+    </div>
+
+    <!-- Content -->
+    <div class="relative z-10 text-center px-6 max-w-3xl mx-auto">
+      <p
+        class="handwritten text-2xl mb-3 reveal"
+        style="font-family: var(--font-accent); color: var(--color-karmel); font-size: 1.6rem;"
+      >
+        witaj w naszym miejscu ☕
+      </p>
+      <h1
+        class="reveal reveal-delay-1 text-5xl md:text-7xl font-700 mb-4 leading-tight"
+        style="font-family: var(--font-display); color: var(--color-cream);"
+      >
+        Każda filiżanka<br />
+        <span style="color: var(--color-karmel);">to mała historia</span>
+      </h1>
+      <p
+        class="reveal reveal-delay-2 text-lg md:text-xl mb-10"
+        style="color: rgba(250,246,239,0.85); font-family: var(--font-body); font-weight: 300; max-width: 560px; margin-left: auto; margin-right: auto;"
+      >
+        Kameralna kawiarnia i cukiernia w sercu Krakowa. Świeżo palona kawa,
+        domowe wypieki i śniadania z pasją — od rana do późnego popołudnia.
+      </p>
+      <div class="reveal reveal-delay-3 flex flex-wrap justify-center gap-4">
+        <a href="#oferta" class="btn-primary text-base">Zobacz menu</a>
+        <a href="#kontakt" class="btn-secondary text-base">Zamów stolik</a>
+      </div>
+
+      <!-- Opening teaser -->
+      <div
+        class="reveal reveal-delay-4 mt-14 flex flex-wrap justify-center gap-8"
+      >
+        {[
+          { icon: "🕗", label: "Pn–Pt", val: "7:30–20:00" },
+          { icon: "🕘", label: "Sob–Ndz", val: "8:00–21:00" },
+          { icon: "📍", label: "Adres", val: "ul. Szewska 12, Kraków" },
+        ].map((item) => (
+          <div class="text-center">
+            <span class="block text-2xl mb-1">{item.icon}</span>
+            <span
+              class="block text-xs uppercase tracking-widest mb-0.5"
+              style="color: rgba(250,246,239,0.55); font-family: var(--font-display);"
+            >
+              {item.label}
+            </span>
+            <span
+              class="block text-sm font-semibold"
+              style="color: var(--color-cream); font-family: var(--font-display);"
+            >
+              {item.val}
+            </span>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-1.5 animate-bounce">
+      <span class="text-xs uppercase tracking-widest" style="color: rgba(250,246,239,0.5); font-family: var(--font-display);">Przewiń</span>
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+        <path d="M5 8l5 5 5-5" stroke="rgba(250,246,239,0.5)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- =================== O NAS =================== -->
+  <section id="o-nas" class="py-24 px-5" style="background-color: var(--color-cream);">
+    <div class="max-w-6xl mx-auto">
+      <div class="grid md:grid-cols-2 gap-14 items-center">
+        <!-- Images collage -->
+        <div class="relative reveal">
+          <div class="relative">
+            <div class="gallery-img rounded-2xl overflow-hidden shadow-xl" style="aspect-ratio: 4/3;">
+              <img
+                src="https://images.unsplash.com/photo-1447933540874-94b89f3e475d?auto=format&fit=crop&w=800&q=80"
+                alt="Barista w Ziarno i Mleko przygotowuje kawę"
+                class="w-full h-full object-cover"
+                loading="lazy"
+              />
+            </div>
+            <!-- Floating second image -->
+            <div
+              class="absolute -bottom-8 -right-6 w-48 h-48 gallery-img rounded-2xl overflow-hidden shadow-lg border-4"
+              style="border-color: var(--color-cream);"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1509042439571-d5fecab9e3fa?auto=format&fit=crop&w=400&q=80"
+                alt="Kawa i wypieki na stole"
+                class="w-full h-full object-cover"
+                loading="lazy"
+              />
+            </div>
+            <!-- Handwritten label -->
+            <div
+              class="absolute -top-5 -left-4 bg-white rounded-2xl px-4 py-2 shadow-md rotate-[-3deg]"
+              style="background: var(--color-soft-karmel);"
+            >
+              <span class="handwritten text-lg" style="font-family: var(--font-accent); color: var(--color-mokka);">od 2019 roku ♥</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Text -->
+        <div>
+          <p
+            class="handwritten text-xl mb-2 reveal"
+            style="font-family: var(--font-accent); color: var(--color-karmel); font-size: 1.4rem;"
+          >
+            nasza historia
+          </p>
+          <h2
+            class="text-4xl md:text-5xl font-700 mb-6 leading-tight reveal reveal-delay-1"
+            style="font-family: var(--font-display); color: var(--color-dark);"
+          >
+            Mała kawiarnia<br />z wielką duszą
+          </h2>
+          <div class="space-y-4 reveal reveal-delay-2" style="color: var(--color-dark); font-family: var(--font-body); font-weight: 300; line-height: 1.8; font-size: 1.05rem;">
+            <p>
+              Ziarno & Mleko powstało w 2019 roku z marzeń dwójki przyjaciół — Kasi i Piotrka —
+              którzy chcieli stworzyć miejsce, gdzie kawa jest traktowana jak rzemiosło,
+              a wypieki pachną jak u babci w kuchni.
+            </p>
+            <p>
+              Naszą kawę sprowadzamy od małych, rodzinnych palarni z Polski i Europy.
+              Ciasta i chleby pieczemy codziennie od świtu. Mleko pochodzi z ekologicznej
+              mleczarni spod Krakowa.
+            </p>
+            <p>
+              Wierzymy, że dobry poranek zaczyna się od filiżanki z pasją i kromki
+              ciepłego pieczywa — i właśnie to tu znajdziesz.
+            </p>
+          </div>
+
+          <div class="mt-8 grid grid-cols-3 gap-4 reveal reveal-delay-3">
+            {[
+              { num: "6+", label: "lat tradycji" },
+              { num: "40+", label: "kaw w ofercie" },
+              { num: "★ 4.9", label: "ocena gości" },
+            ].map((stat) => (
+              <div class="text-center p-4 rounded-2xl" style="background: var(--color-soft-karmel);">
+                <span
+                  class="block text-2xl font-700 mb-1"
+                  style="font-family: var(--font-display); color: var(--color-mokka);"
+                >
+                  {stat.num}
+                </span>
+                <span
+                  class="block text-xs uppercase tracking-wider"
+                  style="color: var(--color-dark); opacity: 0.6; font-family: var(--font-display);"
+                >
+                  {stat.label}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================== OFERTA =================== -->
+  <section
+    id="oferta"
+    class="py-24 px-5"
+    style="background: linear-gradient(180deg, var(--color-soft-karmel) 0%, var(--color-cream) 100%);"
+  >
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-14">
+        <p
+          class="handwritten text-xl mb-2 reveal"
+          style="font-family: var(--font-accent); color: var(--color-karmel); font-size: 1.4rem;"
+        >
+          co serwujemy
+        </p>
+        <h2
+          class="text-4xl md:text-5xl font-700 reveal reveal-delay-1"
+          style="font-family: var(--font-display); color: var(--color-dark);"
+        >
+          Nasze menu
+        </h2>
+        <p
+          class="mt-4 max-w-xl mx-auto reveal reveal-delay-2"
+          style="color: var(--color-dark); opacity: 0.65; font-family: var(--font-body); font-weight: 300; font-size: 1.05rem;"
+        >
+          Sezonowa oferta oparta na lokalnych składnikach. Wszystko przygotowujemy
+          świeżo każdego dnia.
+        </p>
+      </div>
+
+      <!-- Tab buttons -->
+      <div class="flex justify-center gap-3 mb-10 reveal">
+        {[
+          { id: "kawa", label: "☕ Kawa", active: true },
+          { id: "wypieki", label: "🥐 Wypieki", active: false },
+          { id: "sniadania", label: "🍳 Śniadania", active: false },
+        ].map((tab) => (
+          <button
+            data-tab-btn={tab.id}
+            class={`px-5 py-2.5 rounded-full font-semibold text-sm transition-all ${tab.active ? "active-tab" : ""}`}
+            style={`font-family: var(--font-display); ${tab.active ? "background: var(--color-mokka); color: var(--color-cream);" : "background: rgba(111,78,55,0.08); color: var(--color-mokka);"}`}
+          >
+            {tab.label}
+          </button>
+        ))}
+      </div>
+
+      <!-- Kawa panel -->
+      <div data-tab-panel="kawa" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        {menuKawa.map((item, i) => (
+          <div class={`card-soft p-6 reveal reveal-delay-${(i % 3) + 1}`}>
+            <div class="flex justify-between items-start mb-2">
+              <h3
+                class="font-700 text-lg"
+                style="font-family: var(--font-display); color: var(--color-dark);"
+              >
+                {item.name}
+              </h3>
+              <span class="price-tag ml-3 shrink-0">{item.price}</span>
+            </div>
+            <p class="text-sm" style="color: var(--color-dark); opacity: 0.6; font-family: var(--font-body); line-height: 1.6;">{item.desc}</p>
+          </div>
+        ))}
+      </div>
+
+      <!-- Wypieki panel -->
+      <div data-tab-panel="wypieki" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5" style="display: none;">
+        {menuWypieki.map((item, i) => (
+          <div class={`card-soft p-6 reveal reveal-delay-${(i % 3) + 1}`}>
+            <div class="flex justify-between items-start mb-2">
+              <h3
+                class="font-700 text-lg"
+                style="font-family: var(--font-display); color: var(--color-dark);"
+              >
+                {item.name}
+              </h3>
+              <span class="price-tag ml-3 shrink-0">{item.price}</span>
+            </div>
+            <p class="text-sm" style="color: var(--color-dark); opacity: 0.6; font-family: var(--font-body); line-height: 1.6;">{item.desc}</p>
+          </div>
+        ))}
+      </div>
+
+      <!-- Śniadania panel -->
+      <div data-tab-panel="sniadania" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5" style="display: none;">
+        {menuSniadania.map((item, i) => (
+          <div class={`card-soft p-6 reveal reveal-delay-${(i % 3) + 1}`}>
+            <div class="flex justify-between items-start mb-2">
+              <h3
+                class="font-700 text-lg"
+                style="font-family: var(--font-display); color: var(--color-dark);"
+              >
+                {item.name}
+              </h3>
+              <span class="price-tag ml-3 shrink-0">{item.price}</span>
+            </div>
+            <p class="text-sm" style="color: var(--color-dark); opacity: 0.6; font-family: var(--font-body); line-height: 1.6;">{item.desc}</p>
+          </div>
+        ))}
+      </div>
+
+      <!-- CTA -->
+      <div class="text-center mt-12 reveal">
+        <p class="mb-4 text-sm" style="color: var(--color-dark); opacity: 0.6; font-family: var(--font-body);">
+          Masz alergie lub preferencje dietetyczne? Chętnie dostosujemy ofertę!
+        </p>
+        <a href="#kontakt" class="btn-primary">Skontaktuj się z nami</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================== GALERIA =================== -->
+  <section id="galeria" class="py-24 px-5" style="background-color: var(--color-cream);">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-14">
+        <p
+          class="handwritten text-xl mb-2 reveal"
+          style="font-family: var(--font-accent); color: var(--color-karmel); font-size: 1.4rem;"
+        >
+          zerknij do środka
+        </p>
+        <h2
+          class="text-4xl md:text-5xl font-700 reveal reveal-delay-1"
+          style="font-family: var(--font-display); color: var(--color-dark);"
+        >
+          Nasza atmosfera
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+        {galeria.map((foto, i) => (
+          <div
+            class={`gallery-img cursor-zoom-in reveal reveal-delay-${(i % 3) + 1} ${i === 0 ? "col-span-2 row-span-1 md:col-span-1 md:row-span-2" : ""}`}
+            style={`aspect-ratio: ${i === 0 ? "16/9" : "1/1"}; background-color: var(--color-soft-karmel);`}
+          >
+            <img
+              src={`https://images.unsplash.com/photo-${foto.id}?auto=format&fit=crop&w=800&q=80`}
+              alt={foto.alt}
+              class="w-full h-full object-cover"
+              loading="lazy"
+            />
+          </div>
+        ))}
+      </div>
+
+      <p
+        class="text-center mt-6 text-sm reveal"
+        style="color: var(--color-dark); opacity: 0.5; font-family: var(--font-body);"
+      >
+        Kliknij zdjęcie, aby je powiększyć
+      </p>
+    </div>
+  </section>
+
+  <!-- =================== OPINIE =================== -->
+  <section
+    id="opinie"
+    class="py-24 px-5"
+    style="background: linear-gradient(180deg, var(--color-light-sage) 0%, var(--color-cream) 100%);"
+  >
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-14">
+        <p
+          class="handwritten text-xl mb-2 reveal"
+          style="font-family: var(--font-accent); color: var(--color-mokka); font-size: 1.4rem;"
+        >
+          słowa naszych gości
+        </p>
+        <h2
+          class="text-4xl md:text-5xl font-700 reveal reveal-delay-1"
+          style="font-family: var(--font-display); color: var(--color-dark);"
+        >
+          Co o nas mówią?
+        </h2>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {opinie.map((op, i) => (
+          <div class={`card-soft p-6 relative reveal reveal-delay-${(i % 4) + 1}`}>
+            <!-- Quote mark -->
+            <span
+              class="absolute top-4 right-5 text-5xl leading-none opacity-10 select-none"
+              style="font-family: Georgia, serif; color: var(--color-mokka);"
+            >
+              "
+            </span>
+            <!-- Stars -->
+            <div class="flex gap-0.5 mb-3">
+              {Array(op.ocena).fill(null).map(() => (
+                <span class="star text-base">★</span>
+              ))}
+            </div>
+            <p
+              class="text-sm mb-4 leading-relaxed"
+              style="color: var(--color-dark); opacity: 0.75; font-family: var(--font-body); font-style: italic;"
+            >
+              "{op.tekst}"
+            </p>
+            <div class="flex items-center gap-3 mt-auto">
+              <div
+                class="w-9 h-9 rounded-full flex items-center justify-center text-sm font-700 shrink-0"
+                style="background: var(--color-soft-karmel); color: var(--color-mokka); font-family: var(--font-display);"
+              >
+                {op.autor[0]}
+              </div>
+              <div>
+                <span
+                  class="block text-sm font-600"
+                  style="font-family: var(--font-display); color: var(--color-dark);"
+                >
+                  {op.autor}
+                </span>
+                <span
+                  class="block text-xs"
+                  style="color: var(--color-dark); opacity: 0.4; font-family: var(--font-body);"
+                >
+                  {op.data}
+                </span>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <!-- Overall rating -->
+      <div class="text-center mt-12 reveal">
+        <div class="inline-flex items-center gap-3 px-8 py-4 rounded-2xl" style="background: var(--color-warm-white); box-shadow: 0 2px 12px rgba(111,78,55,0.08);">
+          <div class="flex gap-0.5">
+            {Array(5).fill(null).map(() => (
+              <span class="star text-xl">★</span>
+            ))}
+          </div>
+          <span class="text-2xl font-700" style="font-family: var(--font-display); color: var(--color-dark);">4.9</span>
+          <span class="text-sm" style="color: var(--color-dark); opacity: 0.5; font-family: var(--font-body);">średnia z 340 opinii</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================== GODZINY + KONTAKT + MAPA =================== -->
+  <section id="kontakt" class="py-24 px-5" style="background-color: var(--color-cream);">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-14">
+        <p
+          class="handwritten text-xl mb-2 reveal"
+          style="font-family: var(--font-accent); color: var(--color-karmel); font-size: 1.4rem;"
+        >
+          znajdź nas
+        </p>
+        <h2
+          class="text-4xl md:text-5xl font-700 reveal reveal-delay-1"
+          style="font-family: var(--font-display); color: var(--color-dark);"
+        >
+          Godziny i kontakt
+        </h2>
+      </div>
+
+      <div class="grid lg:grid-cols-3 gap-8 mb-12">
+        <!-- Hours -->
+        <div class="card-soft p-8 reveal">
+          <h3
+            class="text-xl font-700 mb-6 flex items-center gap-2"
+            style="font-family: var(--font-display); color: var(--color-dark);"
+          >
+            🕐 Godziny otwarcia
+          </h3>
+          <div class="space-y-1">
+            {[
+              { dzien: "Poniedziałek", godz: "7:30 – 20:00" },
+              { dzien: "Wtorek", godz: "7:30 – 20:00" },
+              { dzien: "Środa", godz: "7:30 – 20:00" },
+              { dzien: "Czwartek", godz: "7:30 – 20:00" },
+              { dzien: "Piątek", godz: "7:30 – 21:00" },
+              { dzien: "Sobota", godz: "8:00 – 21:00" },
+              { dzien: "Niedziela", godz: "8:00 – 19:00" },
+            ].map((row) => (
+              <div class="hours-row">
+                <span class="text-sm font-500" style="font-family: var(--font-display); color: var(--color-dark);">{row.dzien}</span>
+                <span class="text-sm font-600" style="font-family: var(--font-display); color: var(--color-karmel);">{row.godz}</span>
+              </div>
+            ))}
+          </div>
+          <p
+            class="mt-5 text-xs"
+            style="color: var(--color-dark); opacity: 0.4; font-family: var(--font-body);"
+          >
+            * W święta godziny mogą się różnić — sprawdź nasz Instagram.
+          </p>
+        </div>
+
+        <!-- Contact -->
+        <div class="card-soft p-8 reveal reveal-delay-1">
+          <h3
+            class="text-xl font-700 mb-6 flex items-center gap-2"
+            style="font-family: var(--font-display); color: var(--color-dark);"
+          >
+            📬 Kontakt
+          </h3>
+          <div class="space-y-5">
+            {[
+              { icon: "📍", label: "Adres", val: "ul. Szewska 12\n31-009 Kraków" },
+              { icon: "📞", label: "Telefon", val: "+48 12 432 56 78" },
+              { icon: "✉️", label: "E-mail", val: "hej@ziarnoimleko.pl" },
+              { icon: "📸", label: "Instagram", val: "@ziarnoimleko" },
+            ].map((c) => (
+              <div class="flex gap-3 items-start">
+                <span class="text-xl mt-0.5 shrink-0">{c.icon}</span>
+                <div>
+                  <span
+                    class="block text-xs uppercase tracking-wider mb-0.5"
+                    style="color: var(--color-dark); opacity: 0.45; font-family: var(--font-display);"
+                  >
+                    {c.label}
+                  </span>
+                  <span
+                    class="block text-sm font-500 whitespace-pre-line"
+                    style="font-family: var(--font-body); color: var(--color-dark);"
+                  >
+                    {c.val}
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div class="mt-8">
+            <p
+              class="text-sm font-600 mb-3"
+              style="font-family: var(--font-display); color: var(--color-dark);"
+            >
+              Rezerwacja stolika:
+            </p>
+            <a href="tel:+48124325678" class="btn-primary text-sm w-full justify-center">
+              📞 Zadzwoń teraz
+            </a>
+          </div>
+        </div>
+
+        <!-- Booking note -->
+        <div class="card-soft p-8 reveal reveal-delay-2 flex flex-col justify-between">
+          <div>
+            <h3
+              class="text-xl font-700 mb-4 flex items-center gap-2"
+              style="font-family: var(--font-display); color: var(--color-dark);"
+            >
+              🎂 Zamówienia specjalne
+            </h3>
+            <p
+              class="text-sm mb-4 leading-relaxed"
+              style="color: var(--color-dark); opacity: 0.65; font-family: var(--font-body); font-weight: 300;"
+            >
+              Organizujesz urodziny, baby shower lub firmowe spotkanie przy kawie?
+              Przyjmujemy zamówienia na torty, tarty i zestawy cateringowe.
+              Skontaktuj się z nami minimum <strong>3 dni wcześniej</strong>.
+            </p>
+            <ul class="space-y-2 text-sm" style="color: var(--color-dark); font-family: var(--font-body);">
+              {["Torty urodzinowe na zamówienie", "Zestawy kawowe na spotkania", "Katering na eventy do 50 osób", "Pudełka śniadaniowe dla firm"].map((item) => (
+                <li class="flex items-start gap-2">
+                  <span style="color: var(--color-sage);">✓</span>
+                  <span style="opacity: 0.75;">{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div class="mt-6">
+            <a
+              href="mailto:hej@ziarnoimleko.pl"
+              class="btn-primary text-sm w-full justify-center"
+              style="background: var(--color-sage); color: var(--color-dark);"
+            >
+              ✉️ Napisz do nas
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Map -->
+      <div class="reveal rounded-2xl overflow-hidden shadow-lg" style="height: 380px;">
+        <iframe
+          src="https://www.openstreetmap.org/export/embed.html?bbox=19.933&lat=50.062&lon=19.940&zoom=16&layers=M&marker=50.0620,19.9400"
+          width="100%"
+          height="100%"
+          style="border: none; filter: sepia(15%) saturate(80%);"
+          loading="lazy"
+          title="Mapa dojazdu do Ziarno & Mleko, ul. Szewska 12, Kraków"
+          allowfullscreen
+        ></iframe>
+      </div>
+      <p
+        class="text-center mt-3 text-xs reveal"
+        style="color: var(--color-dark); opacity: 0.4; font-family: var(--font-body);"
+      >
+        Znajdziesz nas przy ul. Szewskiej 12, Kraków — 3 minuty spacerem od Rynku Głównego
+      </p>
+    </div>
+  </section>
+
+  <!-- =================== FOOTER =================== -->
+  <footer
+    class="py-14 px-5"
+    style="background-color: var(--color-dark);"
+  >
+    <div class="max-w-6xl mx-auto">
+      <div class="grid sm:grid-cols-3 gap-10 mb-10">
+        <!-- Brand -->
+        <div>
+          <div class="flex items-center gap-2 mb-4">
+            <span class="text-2xl" aria-hidden="true">☕</span>
+            <div>
+              <span
+                class="block text-xl font-700"
+                style="font-family: var(--font-display); color: var(--color-cream);"
+              >
+                Ziarno & Mleko
+              </span>
+              <span
+                class="block handwritten text-sm"
+                style="font-family: var(--font-accent); color: var(--color-karmel);"
+              >
+                kawiarnia i cukiernia
+              </span>
+            </div>
+          </div>
+          <p
+            class="text-sm leading-relaxed"
+            style="color: rgba(250,246,239,0.45); font-family: var(--font-body); font-weight: 300;"
+          >
+            Kameralne miejsce z kawą z pasją i domowymi wypiekami.
+            Codziennie od rana.
+          </p>
+        </div>
+
+        <!-- Quick links -->
+        <div>
+          <h4
+            class="text-sm uppercase tracking-widest mb-4 font-600"
+            style="font-family: var(--font-display); color: var(--color-karmel);"
+          >
+            Nawigacja
+          </h4>
+          <ul class="space-y-2">
+            {[
+              { href: "#o-nas", label: "O nas" },
+              { href: "#oferta", label: "Menu" },
+              { href: "#galeria", label: "Galeria" },
+              { href: "#opinie", label: "Opinie" },
+              { href: "#kontakt", label: "Kontakt & Rezerwacja" },
+            ].map((link) => (
+              <li>
+                <a
+                  href={link.href}
+                  class="text-sm transition-colors hover:text-karmel"
+                  style="color: rgba(250,246,239,0.55); font-family: var(--font-body);"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <!-- Info -->
+        <div>
+          <h4
+            class="text-sm uppercase tracking-widest mb-4 font-600"
+            style="font-family: var(--font-display); color: var(--color-karmel);"
+          >
+            Dane
+          </h4>
+          <address
+            class="not-italic space-y-2 text-sm"
+            style="color: rgba(250,246,239,0.55); font-family: var(--font-body); font-weight: 300;"
+          >
+            <p>ul. Szewska 12, 31-009 Kraków</p>
+            <p>+48 12 432 56 78</p>
+            <p>hej@ziarnoimleko.pl</p>
+            <p class="pt-1">
+              <span class="text-xs uppercase tracking-wider" style="color: var(--color-sage);">Śledź nas:</span>
+              <br />
+              <a href="#" class="hover:text-karmel transition-colors" style="color: rgba(250,246,239,0.55);">Instagram</a>
+              {" · "}
+              <a href="#" class="hover:text-karmel transition-colors" style="color: rgba(250,246,239,0.55);">Facebook</a>
+            </p>
+          </address>
+        </div>
+      </div>
+
+      <!-- Divider -->
+      <div class="border-t pt-8" style="border-color: rgba(250,246,239,0.1);">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs" style="color: rgba(250,246,239,0.3); font-family: var(--font-body);">
+          <p>© 2025 Ziarno & Mleko. Wszelkie prawa zastrzeżone.</p>
+          <p>
+            Przykładowa strona zrobiona przez{" "}
+            <a
+              href="https://stronainternetowa.biz"
+              target="_blank"
+              rel="noopener"
+              class="underline transition-colors hover:text-karmel"
+              style="color: rgba(250,246,239,0.45);"
+            >
+              stronainternetowa.biz
+            </a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </footer>
+</Layout>
+
+<style>
+  /* Nav scrolled state — TRAP #2 fix */
+  #nav.scrolled {
+    background: color-mix(in srgb, var(--color-mokka) 92%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(250, 246, 239, 0.1);
+    box-shadow: 0 2px 20px rgba(52, 41, 31, 0.2);
+  }
+
+  /* Active tab style */
+  button[data-tab-btn].active-tab {
+    background: var(--color-mokka) !important;
+    color: var(--color-cream) !important;
+    box-shadow: 0 4px 12px rgba(111, 78, 55, 0.3);
+  }
+
+  /* Font weights via Tailwind v4 */
+  .font-700 { font-weight: 700; }
+  .font-600 { font-weight: 600; }
+  .font-500 { font-weight: 500; }
+
+  /* Hover color utilities */
+  .hover\:text-karmel:hover { color: var(--color-karmel); }
+
+  /* Smooth tab panel transitions */
+  [data-tab-panel] {
+    animation: fadeIn 0.3s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Bounce animation for scroll indicator */
+  @keyframes bounce {
+    0%, 100% { transform: translateY(-25%) translateX(-50%); animation-timing-function: cubic-bezier(0.8, 0, 1, 1); }
+    50% { transform: translateY(0) translateX(-50%); animation-timing-function: cubic-bezier(0, 0, 0.2, 1); }
+  }
+
+  .animate-bounce {
+    animation: bounce 1.8s infinite;
+  }
+</style>

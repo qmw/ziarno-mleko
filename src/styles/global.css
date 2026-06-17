@@ -1,0 +1,182 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Quicksand", sans-serif;
+  --font-body: "Karla", sans-serif;
+  --font-accent: "Caveat", cursive;
+
+  --color-cream: #faf6ef;
+  --color-mokka: #6f4e37;
+  --color-karmel: #c8956a;
+  --color-sage: #9cae8f;
+  --color-dark: #34291f;
+  --color-light-sage: #d4e0cd;
+  --color-soft-karmel: #f0d8c4;
+  --color-warm-white: #fefcf8;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-body);
+  background-color: var(--color-cream);
+  color: var(--color-dark);
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-cream);
+  color: var(--color-dark);
+}
+
+::selection {
+  background-color: var(--color-karmel);
+  color: white;
+}
+
+/* Reveal animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.65s cubic-bezier(0.4, 0, 0.2, 1), transform 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* Grain texture overlay */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Soft card style */
+.card-soft {
+  background: var(--color-warm-white);
+  border-radius: 1.25rem;
+  box-shadow: 0 2px 16px rgba(111, 78, 55, 0.08), 0 1px 4px rgba(111, 78, 55, 0.04);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.card-soft:hover {
+  box-shadow: 0 8px 32px rgba(111, 78, 55, 0.14), 0 2px 8px rgba(111, 78, 55, 0.08);
+  transform: translateY(-3px);
+}
+
+/* Section divider wave */
+.wave-divider {
+  overflow: hidden;
+  line-height: 0;
+}
+
+/* Handwritten decoration */
+.handwritten {
+  font-family: var(--font-accent);
+  font-weight: 500;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-cream);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-karmel);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-mokka);
+}
+
+/* Btn primary */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: var(--color-mokka);
+  color: var(--color-cream);
+  font-family: var(--font-display);
+  font-weight: 600;
+  padding: 0.75rem 1.75rem;
+  border-radius: 9999px;
+  transition: background-color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+  box-shadow: 0 4px 12px rgba(111, 78, 55, 0.3);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(111, 78, 55, 0.4);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: transparent;
+  color: var(--color-cream);
+  font-family: var(--font-display);
+  font-weight: 600;
+  padding: 0.75rem 1.75rem;
+  border-radius: 9999px;
+  border: 2px solid rgba(250, 246, 239, 0.7);
+  transition: background-color 0.25s ease, transform 0.2s ease;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn-secondary:hover {
+  background-color: rgba(250, 246, 239, 0.15);
+  transform: translateY(-2px);
+}
+
+/* Price tag */
+.price-tag {
+  font-family: var(--font-accent);
+  font-size: 1.35rem;
+  color: var(--color-karmel);
+  font-weight: 600;
+}
+
+/* Gallery image hover */
+.gallery-img {
+  overflow: hidden;
+  border-radius: 1rem;
+}
+
+.gallery-img img {
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.gallery-img:hover img {
+  transform: scale(1.06);
+}
+
+/* Star rating */
+.star { color: var(--color-karmel); }
+
+/* Opening hours table */
+.hours-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem 0;
+  border-bottom: 1px dashed rgba(111, 78, 55, 0.15);
+}
+
+.hours-row:last-child {
+  border-bottom: none;
+}

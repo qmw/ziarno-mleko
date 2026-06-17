@@ -1,0 +1,80 @@
+---
+import "../styles/global.css";
+interface Props { title?: string; description?: string; }
+const { title = "Ziarno & Mleko — Kawiarnia i Cukiernia | Kraków", description = "Ziarno & Mleko to kameralna kawiarnia i cukiernia w sercu Krakowa. Świeża kawa, domowe wypieki i pyszne śniadania w przytulnej atmosferze." } = Astro.props;
+---
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Karla:wght@300;400;500;600;700&family=Caveat:wght@500;600&display=swap" rel="stylesheet" />
+  </head>
+  <body class="antialiased">
+    <slot />
+    <script>
+      // Reveal on scroll
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add("is-visible");
+            io.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+      // Nav scrolled state
+      const nav = document.getElementById("nav");
+      if (nav) {
+        const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 40);
+        onScroll();
+        window.addEventListener("scroll", onScroll, { passive: true });
+      }
+
+      // Mobile menu
+      const burger = document.getElementById("burger");
+      const mobileMenu = document.getElementById("mobile-menu");
+      burger?.addEventListener("click", () => mobileMenu?.classList.toggle("hidden"));
+      mobileMenu?.querySelectorAll("a").forEach((a) =>
+        a.addEventListener("click", () => mobileMenu?.classList.add("hidden"))
+      );
+
+      // Gallery lightbox (simple)
+      const galleryImgs = document.querySelectorAll(".gallery-img");
+      galleryImgs.forEach((item) => {
+        item.addEventListener("click", () => {
+          const src = item.querySelector("img")?.src;
+          if (!src) return;
+          const overlay = document.createElement("div");
+          overlay.style.cssText = "position:fixed;inset:0;background:rgba(52,41,31,0.9);z-index:9999;display:flex;align-items:center;justify-content:center;cursor:zoom-out;";
+          const img = document.createElement("img");
+          img.src = src;
+          img.style.cssText = "max-width:90vw;max-height:90vh;border-radius:1rem;box-shadow:0 20px 60px rgba(0,0,0,0.5);";
+          overlay.appendChild(img);
+          overlay.addEventListener("click", () => overlay.remove());
+          document.body.appendChild(overlay);
+        });
+      });
+
+      // Menu tab filter
+      const tabBtns = document.querySelectorAll<HTMLElement>("[data-tab-btn]");
+      const tabPanels = document.querySelectorAll<HTMLElement>("[data-tab-panel]");
+      tabBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.dataset.tabBtn;
+          tabBtns.forEach((b) => b.classList.remove("active-tab"));
+          btn.classList.add("active-tab");
+          tabPanels.forEach((panel) => {
+            panel.style.display = panel.dataset.tabPanel === target ? "grid" : "none";
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

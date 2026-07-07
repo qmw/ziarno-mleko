@@ -1,7 +1,7 @@
 # Ziarno & Mleko — strona wizytówkowa
 
 Przykładowa strona wizytówkowa kameralnej kawiarni i cukierni „Ziarno & Mleko"
-z siedzibą w Krakowie. Projekt wykonany jako element portfolio stronainternetowa.biz.
+z siedzibą w Krakowie. Projekt wykonany jako element portfolio 100strona.pl.
 
 ## Styl i design
 
@@ -19,7 +19,7 @@ z siedzibą w Krakowie. Projekt wykonany jako element portfolio stronainternetow
 5. **Galeria** — grid zdjęć z lightboxem
 6. **Opinie** — 4 karty z ocenami gości
 7. **Kontakt** — godziny otwarcia, dane kontaktowe, mapa OpenStreetMap
-8. **Footer** — linki, dane, credit stronainternetowa.biz
+8. **Footer** — linki, dane, credit 100strona.pl
 
 ## Stack technologiczny
 
